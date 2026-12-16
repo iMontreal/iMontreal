@@ -1,4 +1,4 @@
-# Merhaba, ben Montreal.
+# Merhaba.
 
 C# (.NET) ve C++ ile ağırlıklı olarak Windows uygulamaları, ERP sistemleri ve backend servisleri geliştiriyorum.
 
