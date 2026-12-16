@@ -10,30 +10,24 @@ Yazılım geliştirirken veri tutarlılığı, sürdürülebilirlik, hata yönet
 
 **Backend & Enterprise Development**
 - C# / .NET 10
-- ASP.NET Core Minimal API
-- REST API Design
-- SQLite, WAL, Transaction Management
-- Optimistic Concurrency Control
-- UBL-TR XML
+- ASP.NET Core Minimal API, JWT Authentication & RBAC
+- SQL Server (T-SQL, LocalDB / Container) & SQLite (WAL)
+- Optimistic Concurrency Control & ACID Transactions
+- UBL-TR 1.2 XML & Docker Compose
 
-**Desktop Development**
+**Desktop & Web Tooling**
 - Windows Forms
-- ImGui
-- Node.js-based Local Applications
+- Local Studio Web Dashboards (HTML/JS + REST)
+- ImGui & Node.js Tools
 
 **Systems Programming**
 - C++
-- Win32 API
-- x86 / x64 DLL Architecture
-- DLL Proxy & API Hooking
-- MinHook / Detours
-- Direct3D9
+- Win32 API & x86/x64 DLL Proxy / Hooking
+- MinHook & HTTP / Game Protocol Analysis
 
-**Testing & Tools**
-- xUnit
-- Git
-- GitHub Actions
-- HTTP & RakNet Protocol Analysis
+**Testing & CI**
+- xUnit (unit, concurrency & DB integration tests)
+- Git & GitHub Actions
 
 ## Featured Projects
 
@@ -41,67 +35,43 @@ Yazılım geliştirirken veri tutarlılığı, sürdürülebilirlik, hata yönet
 
 **[meridian-erp](https://github.com/iMontreal/meridian-erp)**
 
-A multi-warehouse ERP application covering inventory management, purchasing, order processing and accounting operations.
+Multi-warehouse ERP core covering inventory control, P2P three-way matching, double-entry accounting, JWT RBAC API, and GİB UBL-TR e-Invoice XML export.
 
-- Optimistic concurrency control using RowVersion.
-- Prevention of duplicate reservations and negative inventory.
-- Three-way matching between purchase orders, delivery notes and invoices.
-- Balanced journal entries based on the Turkish Uniform Chart of Accounts.
-- Idempotency-Key support for HTTP API operations.
-- Windows Forms desktop client.
+- Dual database provider (`SqliteErpService` + `SqlServerErpService` via shared `RelationalErpService` / `ISqlDialect`) with `RowVersion` optimistic concurrency.
+- Prevention of duplicate reservations and negative inventory under concurrent order confirmations.
+- Three-way matching between purchase orders, goods receipts (`GR/IR`), and vendor invoices.
+- Balanced journal entries aligned with the Turkish Uniform Chart of Accounts (`Tek Düzen Hesap Planı`).
+- JWT Bearer role-based endpoints (`Admin`, `Sales`, `Warehouse`, `Accountant`), `Idempotency-Key` protection, and `SalesOrderUblExporter` for invoiced orders.
+- Windows Forms desktop client, built-in web portal, and `docker-compose.yml` (`meridian-api` + `mssql`).
 
 **[ubl-tr-efatura](https://github.com/iMontreal/ubl-tr-efatura)**
 
-A .NET-based UBL-TR 1.2 engine for generating, parsing and validating electronic invoice XML documents.
+A .NET 10 UBL-TR 1.2 engine for generating, parsing and validating Turkish e-Invoice XML documents, paired with an interactive browser studio (`UblTr.Studio`) and CLI.
 
-- XML processing using System.Xml.Linq.
-- VKN and TCKN checksum validation.
-- Multiple VAT rates and withholding tax calculations.
-- Invoice discount distribution with rounding remainder handling.
-- HTML invoice preview through CLI.
+- Zero-dependency XML generation and parsing using `System.Xml.Linq`.
+- 10-digit VKN and 11-digit TCKN checksum validation.
+- Multi-rate VAT, kuruş-exact discount distribution, `İstisna` and `Tevkifat` withholding calculations.
+- Interactive web studio (`http://127.0.0.1:5142`) with live XML verification and printable HTML preview.
 
 **[mrp-bom-engine](https://github.com/iMontreal/mrp-bom-engine)**
 
-A production planning engine focused on Bill of Materials (BOM) processing and material requirements planning.
+A production planning engine focused on Bill of Materials (BOM) DAG validation, time-phased MRP planning, and lot traceability, with an interactive web studio (`MrpBom.Studio`).
 
-- Recursive BOM explosion and circular dependency detection.
-- Net material requirement calculations.
-- Safety stock and MOQ-based planning.
-- Time-phased MRP scheduling.
-- FEFO/FIFO lot allocation and recall traceability.
+- Three-color DFS cycle detection reporting exact circular dependency paths.
+- Diamond BOM explosion with scrap factors and shared sub-assembly aggregation.
+- Safety stock, MOQ / order-multiple lot sizing, scheduled receipt cutoff dates, and backward lead-time scheduling.
+- FEFO/FIFO lot allocation excluding expired stock and multi-tier forward/backward recall graph.
 
 ### Windows Applications & System Tools
 
 **[Hitman-Absolution-Kontratlar](https://github.com/iMontreal/Hitman-Absolution-Kontratlar)**
 
-A local server emulation project developed to restore the Contracts mode experience after the official servers were discontinued. Uses a DirectInput DLL proxy and a local HTTP server.
+Local server emulation and x86 `dinput8.dll` proxy hook developed to restore Hitman: Absolution Contracts mode after official servers shut down.
 
 **[steam-hour-booster](https://github.com/iMontreal/steam-hour-booster)**
 
-A Node.js application for managing Steam game activity across multiple accounts, featuring a web interface and VDS deployment scripts.
-
-**[Steam-Achievement-Unlocker](https://github.com/iMontreal/Steam-Achievement-Unlocker)**
-
-A Windows desktop application built with C# and Steamworks API integration.
-
-### C++ & Experimental Projects
+Node.js application for managing Steam account activity with a local web UI and VDS deployment scripts.
 
 **[ImGuiBuilder-main](https://github.com/iMontreal/ImGuiBuilder-main)**
 
-A C++ editor archive for designing interfaces in legacy ImGui projects.
-
-**[RapidFire-s-Cheaters-Revenge-Project](https://github.com/iMontreal/RapidFire-s-Cheaters-Revenge-Project)** and **[RapidFire-Project-Attack-v10](https://github.com/iMontreal/RapidFire-Project-Attack-v10)**
-
-Archived C++ experiments involving Direct3D9 rendering, DLL instrumentation, memory patching and RakNet BitStream structures.
-
-**[CAC-Emulator](https://github.com/iMontreal/CAC-Emulator)**
-
-Technical contributions to a C++-based SAMPCAC anti-cheat emulation project for SA:MP.
-
----
-
-## Development Approach
-
-I enjoy working across different layers of software development, from business logic and database architecture to Windows internals and network communication.
-
-My focus is on building functional, maintainable software while continuously improving my understanding of the technologies and systems behind it.
+C++ interface design archive for building ImGui layouts.
