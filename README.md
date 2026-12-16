@@ -62,6 +62,15 @@ A production planning engine focused on Bill of Materials (BOM) DAG validation, 
 - Safety stock, MOQ / order-multiple lot sizing, scheduled receipt cutoff dates, and backward lead-time scheduling.
 - FEFO/FIFO lot allocation excluding expired stock and multi-tier forward/backward recall graph.
 
+**[meridian-auth](https://github.com/iMontreal/meridian-auth)**
+
+Web-managed ERP licensing and hardware-bound authentication system backed by AES-256-GCM, ECDSA P-256 signatures, HWID binding, and Windows TPM 2.0.
+
+- Per-license `AES-256-GCM` envelopes with `AAD` bound to hardware identity and signed by the authority with `ECDSA P-256`.
+- Non-exportable `RSA-2048` keys inside `Microsoft Platform Crypto Provider` (`TPM 2.0`) wrapping DEKs via `RSA-OAEP-SHA256` and signing `RSA-PSS` challenges.
+- Composite `HWID` collector combining Windows `MachineGuid`, SMBIOS UUID, and system disk volume serial.
+- JWT-protected web control panel (`MeridianAuth.Web`) with SQLite WAL persistence, ERP module entitlements, AES-256 envelope inspector, hardware reset, and live kill-switch.
+
 ### Windows Applications & System Tools
 
 **[Hitman-Absolution-Kontratlar](https://github.com/iMontreal/Hitman-Absolution-Kontratlar)**
