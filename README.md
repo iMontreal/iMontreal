@@ -1,55 +1,107 @@
-# Merhaba.
+# Software Developer | C#/.NET & C++
 
-C# (.NET) ve C++ ile ağırlıklı olarak Windows uygulamaları, ERP sistemleri ve backend servisleri geliştiriyorum.
+C# (.NET) ve C++ kullanarak iş yazılımları, ERP sistemleri, backend servisleri ve Windows masaüstü uygulamaları geliştiriyorum.
 
-Çalışmalarımın bir tarafında muhasebe, stok yönetimi, üretim planlama ve e-Fatura gibi kurumsal süreçler bulunuyor. Diğer tarafında ise Win32 API, DLL yapıları, bellek yönetimi ve ağ protokolleri gibi daha düşük seviyeli sistem konularıyla ilgileniyorum.
+Çalışmalarım ağırlıklı olarak kurumsal yazılım mimarileri, veri yönetimi, muhasebe ve stok süreçleri üzerine yoğunlaşıyor. Bunun yanında Windows API, DLL mimarileri, bellek yönetimi ve ağ protokolleri gibi sistem programlama konularıyla da ilgileniyorum.
 
-Genellikle bir teknolojiyi yalnızca kullanmakla yetinmeyip, arka planda nasıl çalıştığını da anlamaya çalışıyorum.
+Yazılım geliştirirken veri tutarlılığı, sürdürülebilirlik, hata yönetimi ve test edilebilirliği ön planda tutuyorum. Teorik bilgiyi çalışan uygulamalara dönüştürmeye ve geliştirdiğim sistemlerin teknik ayrıntılarını anlamaya önem veriyorum.
 
-## Teknolojiler
+## Technical Skills
 
-- **Backend:** C# (.NET 10), ASP.NET Core Minimal API, Node.js
-- **Veritabanı:** SQLite, WAL, transaction yönetimi, iyimser eşzamanlılık
-- **Masaüstü:** Windows Forms, ImGui
-- **Sistem Programlama:** C++, Win32 API, x86/x64 DLL
-- **Diğer:** MinHook, Detours, Direct3D9, HTTP, RakNet
-- **Test:** xUnit, GitHub Actions
+**Backend & Enterprise Development**
+- C# / .NET 10
+- ASP.NET Core Minimal API
+- REST API Design
+- SQLite, WAL, Transaction Management
+- Optimistic Concurrency Control
+- UBL-TR XML
 
-## Öne Çıkan Projeler
+**Desktop Development**
+- Windows Forms
+- ImGui
+- Node.js-based Local Applications
 
-### ERP ve İş Yazılımları
+**Systems Programming**
+- C++
+- Win32 API
+- x86 / x64 DLL Architecture
+- DLL Proxy & API Hooking
+- MinHook / Detours
+- Direct3D9
 
-- **[meridian-erp](https://github.com/iMontreal/meridian-erp)**  
-  Çok depolu stok yönetimi, sipariş ve rezervasyon süreçleri, muhasebe kayıtları ve WinForms istemcisi içeren bir ERP projesi. Veri tutarlılığı için RowVersion tabanlı iyimser eşzamanlılık ve API tarafında Idempotency-Key desteği bulunuyor.
+**Testing & Tools**
+- xUnit
+- Git
+- GitHub Actions
+- HTTP & RakNet Protocol Analysis
 
-- **[ubl-tr-efatura](https://github.com/iMontreal/ubl-tr-efatura)**  
-  UBL-TR 1.2 standardında XML tabanlı e-Fatura oluşturma, ayrıştırma ve doğrulama işlemlerini gerçekleştiren bir .NET projesi. KDV hesaplamaları, tevkifat, belge iskontosu ve fatura önizlemesi içeriyor.
+## Featured Projects
 
-- **[mrp-bom-engine](https://github.com/iMontreal/mrp-bom-engine)**  
-  Ürün ağaçları ve üretim planlaması üzerine geliştirdiğim bir motor. BOM patlatma, döngü tespiti, ihtiyaç hesaplama, stok güvenlik seviyeleri ve FEFO/FIFO lot tahsisi gibi işlevleri bulunuyor.
+### Enterprise Software & ERP
 
-### Windows Araçları ve Emülasyon
+**[meridian-erp](https://github.com/iMontreal/meridian-erp)**
 
-- **[Hitman-Absolution-Kontratlar](https://github.com/iMontreal/Hitman-Absolution-Kontratlar)**  
-  Resmi sunucuları kapatılan Hitman: Absolution Kontratlar modunu yerel ortamda çalıştırmak için geliştirdiğim DLL proxy ve HTTP sunucusu projesi, ufak bir şey.
+A multi-warehouse ERP application covering inventory management, purchasing, order processing and accounting operations.
 
-- **[steam-hour-booster](https://github.com/iMontreal/steam-hour-booster)**  
-  Birden fazla Steam hesabı için oyun saati yönetimi sağlayan, Node.js tabanlı ve web arayüzüne sahip bir uygulama.
+- Optimistic concurrency control using RowVersion.
+- Prevention of duplicate reservations and negative inventory.
+- Three-way matching between purchase orders, delivery notes and invoices.
+- Balanced journal entries based on the Turkish Uniform Chart of Accounts.
+- Idempotency-Key support for HTTP API operations.
+- Windows Forms desktop client.
 
-- **[Steam-Achievement-Unlocker](https://github.com/iMontreal/Steam-Achievement-Unlocker)**  
-  C# ve Steamworks API kullanılarak geliştirilmiş bir masaüstü aracı.
+**[ubl-tr-efatura](https://github.com/iMontreal/ubl-tr-efatura)**
 
-### C++ ve Diğer Çalışmalar
+A .NET-based UBL-TR 1.2 engine for generating, parsing and validating electronic invoice XML documents.
 
-- **[ImGuiBuilder-main](https://github.com/iMontreal/ImGuiBuilder-main)**  
-  ImGui tabanlı projelerde arayüz tasarlamak için geliştirdiğim C++ düzenleyici arşivi.
+- XML processing using System.Xml.Linq.
+- VKN and TCKN checksum validation.
+- Multiple VAT rates and withholding tax calculations.
+- Invoice discount distribution with rounding remainder handling.
+- HTML invoice preview through CLI.
 
-- **[RapidFire-s-Cheaters-Revenge-Project](https://github.com/iMontreal/RapidFire-s-Cheaters-Revenge-Project)** ve **[RapidFire-Project-Attack-v10](https://github.com/iMontreal/RapidFire-Project-Attack-v10)**  
-  Önceki çalışmalarım arasından C++, Direct3D9, DLL kancaları ve RakNet paket yapıları üzerine geliştirdiğim projeler.
+**[mrp-bom-engine](https://github.com/iMontreal/mrp-bom-engine)**
 
-- **[CAC-Emulator](https://github.com/iMontreal/CAC-Emulator)**  
-  SA:MP için SAMPCAC anti-hile emülasyonu üzerine teknik katkıda bulunduğum C++ projesi.
+A production planning engine focused on Bill of Materials (BOM) processing and material requirements planning.
+
+- Recursive BOM explosion and circular dependency detection.
+- Net material requirement calculations.
+- Safety stock and MOQ-based planning.
+- Time-phased MRP scheduling.
+- FEFO/FIFO lot allocation and recall traceability.
+
+### Windows Applications & System Tools
+
+**[Hitman-Absolution-Kontratlar](https://github.com/iMontreal/Hitman-Absolution-Kontratlar)**
+
+A local server emulation project developed to restore the Contracts mode experience after the official servers were discontinued. Uses a DirectInput DLL proxy and a local HTTP server.
+
+**[steam-hour-booster](https://github.com/iMontreal/steam-hour-booster)**
+
+A Node.js application for managing Steam game activity across multiple accounts, featuring a web interface and VDS deployment scripts.
+
+**[Steam-Achievement-Unlocker](https://github.com/iMontreal/Steam-Achievement-Unlocker)**
+
+A Windows desktop application built with C# and Steamworks API integration.
+
+### C++ & Experimental Projects
+
+**[ImGuiBuilder-main](https://github.com/iMontreal/ImGuiBuilder-main)**
+
+A C++ editor archive for designing interfaces in legacy ImGui projects.
+
+**[RapidFire-s-Cheaters-Revenge-Project](https://github.com/iMontreal/RapidFire-s-Cheaters-Revenge-Project)** and **[RapidFire-Project-Attack-v10](https://github.com/iMontreal/RapidFire-Project-Attack-v10)**
+
+Archived C++ experiments involving Direct3D9 rendering, DLL instrumentation, memory patching and RakNet BitStream structures.
+
+**[CAC-Emulator](https://github.com/iMontreal/CAC-Emulator)**
+
+Technical contributions to a C++-based SAMPCAC anti-cheat emulation project for SA:MP.
 
 ---
 
-Kod yazarken benim için önemli olan yalnızca sonucun çalışması değil, nasıl çalıştığını anlayabilmek ve gerektiğinde sistemin her katmanına inebilmektir.
+## Development Approach
+
+I enjoy working across different layers of software development, from business logic and database architecture to Windows internals and network communication.
+
+My focus is on building functional, maintainable software while continuously improving my understanding of the technologies and systems behind it.
