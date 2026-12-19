@@ -11,41 +11,60 @@ X: harbxrbutcher
 
 ## Technical Skills
 
-**Backend & Enterprise Development**
+**Backend & Distributed Systems**
 - C# / .NET 10
 - ASP.NET Core Minimal API, JWT Authentication & RBAC
-- SQL Server (T-SQL, LocalDB / Container) & SQLite (WAL)
-- Optimistic Concurrency Control & ACID Transactions
+- PostgreSQL (`FOR UPDATE SKIP LOCKED`), SQL Server (`RowVersion`) & SQLite (WAL)
+- Redis (Lua TokenBucket Rate Limiting & Redis Streams)
+- Distributed Patterns: Transactional Outbox, Saga Compensation, Idempotency & Circuit Breaker
+- Binary TCP Protocols (`System.IO.Pipelines` + CRC32 Segmented WAL)
 - UBL-TR 1.2 XML & Docker Compose
 
 **Desktop & Web Tooling**
-- Windows Forms
-- Local Studio Web Dashboards (HTML/JS + REST)
+- Windows Forms & Embedded Telemetry Consoles
+- Local Studio Web Dashboards (HTML/JS + REST + Prometheus `/metrics`)
 - ImGui & Node.js Tools
 
-**Systems Programming**
-- C++
-- Win32 API & x86/x64 DLL Proxy / Hooking
-- MinHook & HTTP / Game Protocol Analysis
+**Systems Programming & Security (C++20 / Win32)**
+- Modern C++20, CMake & MSVC (`/W4 /WX`)
+- Win32 Process/Memory Inspection (`VirtualQueryEx`, `WinVerifyTrust`, `BCrypt`)
+- PE32+ Parser, IAT/Inline Hook Detection & Lock-Free SPSC Ring Buffers
+- Hardware-Bound Licensing (Windows TPM 2.0 CNG, `AES-256-GCM`, `ECDSA P-256`, HWID)
 
 **Testing & CI**
-- xUnit (unit, concurrency & DB integration tests)
+- xUnit (unit, concurrency, PostgreSQL/Redis & SQL Server container integration tests) & CTest
 - Git & GitHub Actions
 
 ## Featured Projects
 
-### Enterprise Software & ERP
+### Distributed Systems, Messaging & Enterprise Backend
+
+**[meridian-ledger](https://github.com/iMontreal/meridian-ledger)**
+
+Distributed double-entry settlement engine in .NET 10 combining integer-precision accounting (`Sum(BalanceKurus) == 0`), Transactional Outbox, Saga auto-compensation, Redis Lua rate limiting, and Circuit Breaker resilience.
+
+- PostgreSQL `FOR UPDATE SKIP LOCKED` outbox worker polling and Redis Streams (`XADD`/`XREADGROUP`) event delivery with persistent `InboxProcessed` deduplication.
+- `Idempotency-Key` request-hash caching, exponential backoff retries, Dead-Letter Queue (`DLQ`) replay, Prometheus `/metrics`, and a standalone `MeridianLedger.Relay` worker.
+- Load tested locally at `848-982 req/sec` (`Concurrency=16`, zero double-spends, `100%` balance conservation) with `postgres:16` and `redis:7` integration CI.
+
+**[pulse-mq](https://github.com/iMontreal/pulse-mq)**
+
+Custom binary TCP message broker built from scratch in .NET 10 using `System.IO.Pipelines` and segmented CRC32 Write-Ahead Logs (`WAL`), without external broker libraries.
+
+- Custom `PMv1` big-endian framing (`Magic`, `OpCode`, `CorrelationId` request multiplexing, `CRC32` frame integrity) resilient to TCP packet fragmentation.
+- Multi-segment `.wal` storage with crash recovery truncating torn-write tail bytes, plus Consumer Group lease tracking, `.chk` offset checkpoints, `Nack` redelivery, and automatic `.dlq` routing.
+- Measured loopback wire throughput of `8,202 msg/sec` (`p50=0.106 ms`) for single pipelined frames and `83,299 msg/sec` (`20.34 MiB/sec`) for batched frames.
 
 **[meridian-erp](https://github.com/iMontreal/meridian-erp)**
 
-Multi-warehouse ERP core covering inventory control, P2P three-way matching, double-entry accounting, JWT RBAC API, and GİB UBL-TR e-Invoice XML export.
+Multi-warehouse ERP core covering inventory control, P2P three-way matching, double-entry accounting, JWT RBAC API, GİB UBL-TR e-Invoice XML export, and embedded TPM 2.0 + AES-256 hardware licensing.
 
 - Dual database provider (`SqliteErpService` + `SqlServerErpService` via shared `RelationalErpService` / `ISqlDialect`) with `RowVersion` optimistic concurrency.
 - Prevention of duplicate reservations and negative inventory under concurrent order confirmations.
 - Three-way matching between purchase orders, goods receipts (`GR/IR`), and vendor invoices.
 - Balanced journal entries aligned with the Turkish Uniform Chart of Accounts (`Tek Düzen Hesap Planı`).
-- JWT Bearer role-based endpoints (`Admin`, `Sales`, `Warehouse`, `Accountant`), `Idempotency-Key` protection, and `SalesOrderUblExporter` for invoiced orders.
-- Windows Forms desktop client, built-in web portal, and `docker-compose.yml` (`meridian-api` + `mssql`).
+- JWT Bearer role-based endpoints (`Admin`, `Sales`, `Warehouse`, `Accountant`), `Idempotency-Key` protection, `SalesOrderUblExporter`, and `ErpLicenseGuard` (`MeridianAuth` integration).
+- Windows Forms desktop client (`Lisans & TPM 2.0` view), built-in web portal, and `docker-compose.yml` (`meridian-api` + `mssql`).
 
 **[ubl-tr-efatura](https://github.com/iMontreal/ubl-tr-efatura)**
 
@@ -74,7 +93,15 @@ Web-managed ERP licensing and hardware-bound authentication system backed by AES
 - Composite `HWID` collector combining Windows `MachineGuid`, SMBIOS UUID, and system disk volume serial.
 - JWT-protected web control panel (`MeridianAuth.Web`) with SQLite WAL persistence, ERP module entitlements, AES-256 envelope inspector, hardware reset, and live kill-switch.
 
-### Windows Applications & System Tools
+### Windows Systems Programming, Security & Tooling
+
+**[sentinel-sysmon](https://github.com/iMontreal/sentinel-sysmon)**
+
+Zero-dependency modern C++20 (`/W4 /WX`) Win32 process, Authenticode trust, PE32+ and memory/hook integrity sensor with an embedded Winsock2 SOC telemetry console.
+
+- Bounds-checked PE32/PE32+ header, section, export, and IAT parser alongside `WinVerifyTrust` / `CryptQueryObject` / `BCrypt` SHA-256 verification.
+- IAT pointer bounds auditing, on-disk vs in-memory executable prologue diffing (`E9`, `FF 25`, `48 B8 .. FF E0`), and `VirtualQueryEx` `MEM_PRIVATE` executable/RWX scanning.
+- Lock-free cache-aligned (`alignas(64)`) SPSC telemetry ring buffer verified in CTest on `100,000` ordered events.
 
 **[Hitman-Absolution-Kontratlar](https://github.com/iMontreal/Hitman-Absolution-Kontratlar)**
 
