@@ -5,6 +5,9 @@ C# (.NET) ve C++ kullanarak iş yazılımları, ERP sistemleri, backend servisle
 Çalışmalarım ağırlıklı olarak kurumsal yazılım mimarileri, veri yönetimi, muhasebe ve stok süreçleri üzerine yoğunlaşıyor. Bunun yanında Windows API, DLL mimarileri, bellek yönetimi ve ağ protokolleri gibi sistem programlama konularıyla da ilgileniyorum.
 
 Yazılım geliştirirken veri tutarlılığı, sürdürülebilirlik, hata yönetimi ve test edilebilirliği ön planda tutuyorum. Teorik bilgiyi çalışan uygulamalara dönüştürmeye ve geliştirdiğim sistemlerin teknik ayrıntılarını anlamaya önem veriyorum.
+Discord adım: psychicdriving
+Instagram: worldateofficial
+X: harbxrbutcher
 
 ## Technical Skills
 
